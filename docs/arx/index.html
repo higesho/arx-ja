@@ -22,8 +22,10 @@
 <h1>アークス・ファタリス 日本語化パッチ</h1>
 <p class="tag">Steam 版の「Arx Fatalis」を日本語で遊べるようにする、非公式のファンメイドパッチです。
 メニュー、会話の字幕、クエストブック、呪文と品物の名前と説明、本や手紙を日本語にし、挿絵の場面には日本語の字幕を付けています。
-ゲームのフォルダにファイルを置くだけで日本語になり、消せば英語に戻ります。</p>
-<p><a class="dl" href="https://github.com/higesho/arx-ja/releases/tag/arx-v1.0">ダウンロード（GitHub）</a></p>
+ゲームのフォルダにファイルを置くだけで日本語になり、消せば英語に戻ります。
+オープンソースのエンジン <a href="#libertatis">Arx Libertatis</a> で遊ぶための版もあります。</p>
+<p><a class="dl" href="https://github.com/higesho/arx-ja/releases/tag/arx-v1.0">ダウンロード（GitHub）</a>
+<a class="dl sub" href="https://github.com/higesho/arx-ja/releases/tag/libertatis-v1.0">Arx Libertatis 版のダウンロード</a></p>
 </section>
 
 <div class="text">
@@ -67,9 +69,46 @@
 <li>確かめたのは Steam 版（v1.21）です。GOG 版などでは確かめていません。パッチは arx.exe の中の必要な場所を起動のたびに探します。見つからない場合は何もせず、英語のまま起動します。</li>
 </ul>
 
+<h2 id="libertatis">Arx Libertatis で遊ぶ場合</h2>
+<p>Arx Libertatis は、Arx Fatalis をいまの PC で遊ぶための、オープンソースのエンジンです。
+Arx Libertatis（v1.2.1）用には、別の版 <code>ArxLibertatis_JP.zip</code> を用意しています。訳文は Steam 版向けと同じです。</p>
+<p>Arx Libertatis は、言語ごとの訳文ファイルとフォントを置くだけで、その言語で遊べるようになっています。
+この版は、その仕組みに合わせた日本語の訳文ファイルとフォントです。
+挿絵の場面の字幕を出す仕組みは Arx Libertatis に無いので、そこだけは小さな DLL（<code>bin\x64\dbghelp.dll</code>）で出します。
+この DLL は、オプションに英語のまま書かれている「Auto-Select」などの語も、メモリの中だけで日本語にします。</p>
+</div>
+
+<div class="shots">
+  <figure><img src="img/al_title.jpg" alt="Arx Libertatis のタイトル画面のメニュー" loading="lazy"><figcaption>Arx Libertatis のタイトル</figcaption></figure>
+  <figure><img src="img/al_jail.jpg" alt="Arx Libertatis でのゴブリンの牢と操作の説明" loading="lazy"><figcaption>Arx Libertatis のゴブリンの牢</figcaption></figure>
+  <figure><img src="img/al_create.jpg" alt="Arx Libertatis で主人公の能力を決める画面と、筋力の説明" loading="lazy"><figcaption>Arx Libertatis の主人公づくり</figcaption></figure>
+  <figure><img src="img/al_quest.jpg" alt="Arx Libertatis のクエストブック" loading="lazy"><figcaption>Arx Libertatis のクエストブック</figcaption></figure>
+  <figure><img src="img/al_briefing.jpg" alt="Arx Libertatis で日本語の字幕が出たノーデンの場面" loading="lazy"><figcaption>Arx Libertatis での字幕</figcaption></figure>
+  <figure><img src="img/al_ready.jpg" alt="Arx Libertatis でのアークスへの転送前の字幕" loading="lazy"><figcaption>Arx Libertatis での転送の前の字幕</figcaption></figure>
+</div>
+
+<div class="text">
+<h3>入れ方（Arx Libertatis）</h3>
+<ol>
+<li>Arx Libertatis を入れて、英語で遊べる状態にしておきます。</li>
+<li>ダウンロードした <code>ArxLibertatis_JP.zip</code> を展開し、中の <code>localisation</code>、<code>misc</code>、<code>bin</code> の 3 つのフォルダを、Arx Libertatis のフォルダ（<code>arx.exe</code> と <code>data.pak</code> があるフォルダ）にコピーします。同じ名前のフォルダがあると聞かれたら、そのまま統合してください。上書きされるゲームのファイルはありません。</li>
+<li>Arx Libertatis を起動し、「Options」→「Language settings」で、文章の言語を「日本語」にします。</li>
+</ol>
+
+<h3>外し方（Arx Libertatis）</h3>
+<p><code>localisation\utext_japanese.ini</code>、<code>localisation\xtext_japanese_001_arxlibertatis.ini</code>、<code>misc\arx_japanese.ttf</code>、<code>bin\x64\dbghelp.dll</code>、<code>bin\x64\ArxJP</code> フォルダを消すか、言語設定で文章の言語を English に戻します。セーブデータは英語版と共通です。</p>
+
+<h3>遊ぶときの注意（Arx Libertatis）</h3>
+<ul>
+<li>字幕の DLL は 64 ビットの Windows 版だけで動きます。32 ビットの Windows や、Windows 以外では、挿絵の場面の字幕は出ません（ほかは日本語になります）。DLL を入れたくない場合は、<code>bin</code> フォルダをコピーしなければ、文章だけ日本語になります。</li>
+<li>Arx Libertatis の折り返しの都合で、まれに「ー」などが行の頭に来ることがあります。</li>
+<li>確かめたのは Arx Libertatis 1.2.1 の Windows 64 ビット版です。DLL は arx.exe の中の必要な場所を起動のたびに探します。見つからない場合は字幕を出さず、そのまま起動します。</li>
+<li>訳文ファイルのうち、訳していない短い語（キー名、ルーン名など）だけは、項目が欠けないように英語のまま入れています。</li>
+</ul>
+
 <h2>更新の記録</h2>
 <ul>
-<li>v1.0（2026-12-19）: 最初の公開。</li>
+<li>v1.0（2026-12-19）: 最初の公開。同じ日に Arx Libertatis 版 v1.0 も公開。</li>
 </ul>
 
 <h2>ご意見・誤訳の報告</h2>
@@ -80,6 +119,7 @@
 <li>このパッチの使用は自己責任でお願いします。</li>
 <li>文字の表示には BIZ UD明朝（Copyright 2022 The BIZ UDMincho Project Authors、SIL Open Font License 1.1）を使っています。</li>
 <li>配布物に原作のプログラムやデータは入っていません。</li>
+<li>Arx Libertatis は、Arx Libertatis の開発者たちによるオープンソースのソフトウェアです。このパッチは Arx Libertatis の開発者とは関係ありません。</li>
 </ul>
 </div>
 </main>

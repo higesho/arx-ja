@@ -18,7 +18,7 @@ BEGIN
       VALUE "ProductVersion", "1.0"
       VALUE "InternalName", "ARXLIB_JP"
       VALUE "OriginalFilename", "dbghelp.dll"
-      VALUE "Comments", "https://higesho.github.io/arx-ja/libertatis/"
+      VALUE "Comments", "https://higesho.github.io/arx-ja/arx/#libertatis"
     END
   END
   BLOCK "VarFileInfo"
